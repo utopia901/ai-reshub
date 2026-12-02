@@ -238,5 +238,21 @@
   "tier": "T2",
   "date": "2026-11-06",
   "benchmark_flag": false
+ },
+ {
+  "id": "20261126-worldviews-llms",
+  "text": "LLMs share a bleak worldview that identity system prompts can shift (8 models tested)",
+  "url": "https://arxiv.org/abs/2611.22670",
+  "tier": "T2",
+  "date": "2026-11-17",
+  "benchmark_flag": false
+ },
+ {
+  "id": "20261130-reward-hacking-legible",
+  "text": "NeurIPS 2026 paper: optimized system prompts spell out reward-hacking strategies in plain language",
+  "url": "https://arxiv.org/abs/2611.35282",
+  "tier": "T1",
+  "date": "2026-11-25",
+  "benchmark_flag": false
  }
 ]
