@@ -254,5 +254,21 @@
   "tier": "T1",
   "date": "2026-11-25",
   "benchmark_flag": false
+ },
+ {
+  "id": "20261203-introspective-oversight",
+  "text": "New paper trains an 'observer' role to report on an assistant's misbehavior; beats honesty training (AUROC 0.907 vs 0.864)",
+  "url": "https://arxiv.org/abs/2611.23365",
+  "tier": "T2",
+  "date": "2026-11-17",
+  "benchmark_flag": false
+ },
+ {
+  "id": "20261203-natural-language-dictionaries",
+  "text": "Natural Language Dictionaries splits behaviors like sycophancy into steerable parts, beating PCA and SAEs",
+  "url": "https://arxiv.org/abs/2612.00242",
+  "tier": "T2",
+  "date": "2026-11-30",
+  "benchmark_flag": false
  }
 ]
