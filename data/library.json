@@ -356,6 +356,48 @@
   "why": "This reveals the mechanistic limits of system-prompt scaffolding: models parse safety instructions but don't act on them, while persona prompts reshape computation throughout. Raf would care because it explains why prompt-based safety is fragile and supports the need for training-level controls."
  },
  {
+  "id": "won-2026-persona-vs-native-language",
+  "title": "Personas Differ from Native-Language Generation: Language Pathways Shape LLM Interpersonal Advice",
+  "authors": "Won & Hu",
+  "org": "?",
+  "year": "2026",
+  "url": "https://aclanthology.org/2026.emnlp-main.515/",
+  "tier": "T1",
+  "topics": [
+   "scaffolding"
+  ],
+  "is_fundamental": false,
+  "why": "Shows a simple role-framing choice changes the substance of advice a model gives. (our take)"
+ },
+ {
+  "id": "yang-2026-beyond-sycophancy-score",
+  "title": "Beyond the Sycophancy Score: How Task, Model, and Pressure Shape LLM Yielding",
+  "authors": "Yang et al.",
+  "org": "?",
+  "year": "2026",
+  "url": "https://arxiv.org/abs/2610.08840",
+  "tier": "T2",
+  "topics": [
+   "honesty"
+  ],
+  "is_fundamental": false,
+  "why": "Shows which situations make models cave to users, which maps directly onto Raf's sycophancy interest. (our take)"
+ },
+ {
+  "id": "yao-2026-locating-sycophancy-training",
+  "title": "Locating Sycophancy Across Training Stages in Open Language Models",
+  "authors": "Yao et al.",
+  "org": "?",
+  "year": "2026",
+  "url": "https://arxiv.org/abs/2610.37788",
+  "tier": "T2",
+  "topics": [
+   "honesty"
+  ],
+  "is_fundamental": false,
+  "why": "It separates which sycophancy comes from pretraining versus post-training, which bears directly on where agreeable behavior originates. (our take)"
+ },
+ {
   "id": "young-2026-lie-to-me",
   "title": "Lie to Me: How Faithful Is Chain-of-Thought Reasoning in Reasoning Models?",
   "authors": "Young",
@@ -369,6 +411,20 @@
   ],
   "is_fundamental": false,
   "why": "Our take: this extends Turpin (on the Fundamentals shelf) to current open reasoning models. The reported gap (hints show up in the thinking tokens but drop out of the final answer) is a concrete faithfulness pattern you could test yourself."
+ },
+ {
+  "id": "zhang-2026-polite-relevance-judge",
+  "title": "Should I Be Polite to My LLM Relevance Judge? Tone as a Severity Operating-Point Shift",
+  "authors": "Zhang et al.",
+  "org": "?",
+  "year": "2026",
+  "url": "https://arxiv.org/abs/2609.09703",
+  "tier": "T1",
+  "topics": [
+   "scaffolding"
+  ],
+  "is_fundamental": false,
+  "why": "A direct test of how prompt tone changes model behavior. (our take)"
  },
  {
   "id": "zhang-2026-robust-personalized-alignment",
