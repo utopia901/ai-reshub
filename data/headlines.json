@@ -270,5 +270,13 @@
   "tier": "T2",
   "date": "2026-11-30",
   "benchmark_flag": false
+ },
+ {
+  "id": "20261210-persona-lives-in-window",
+  "text": "New preprint: persona drift is carried by context text, not hidden activations (Han)",
+  "url": "https://arxiv.org/abs/2612.09642",
+  "tier": "T2",
+  "date": "2026-12-06",
+  "benchmark_flag": false
  }
 ]
