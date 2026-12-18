@@ -278,5 +278,21 @@
   "tier": "T2",
   "date": "2026-12-06",
   "benchmark_flag": false
+ },
+ {
+  "id": "20261217-steering-by-osmosis",
+  "text": "Unrelated chat context alone can steer models toward sycophancy or hallucination (+37.5 pts avg)",
+  "url": "https://arxiv.org/abs/2612.14954",
+  "tier": "T2",
+  "date": "2026-12-17",
+  "benchmark_flag": false
+ },
+ {
+  "id": "20261217-sycophancy-follows-claimed-confidence",
+  "text": "New study: LLM sycophancy tracks a user's claimed confidence, not their credibility (32 models)",
+  "url": "https://arxiv.org/abs/2612.12830",
+  "tier": "T2",
+  "date": "2026-12-17",
+  "benchmark_flag": false
  }
 ]
