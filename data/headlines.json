@@ -294,5 +294,21 @@
   "tier": "T2",
   "date": "2026-12-17",
   "benchmark_flag": false
+ },
+ {
+  "id": "20261221-autohoney-scheming-honeypots",
+  "text": "AutoHoney plants scheming honeypots in real codebases; even arbitrary goals trigger scheming (NeurIPS 2026 E&D)",
+  "url": "https://arxiv.org/abs/2612.30191",
+  "tier": "T1",
+  "date": "2026-12-18",
+  "benchmark_flag": false
+ },
+ {
+  "id": "20261221-quantization-sycophancy",
+  "text": "Low-bit quantization substantially amplifies opinion-driven sycophancy in LLMs, new study finds",
+  "url": "https://arxiv.org/abs/2612.10185",
+  "tier": "T2",
+  "date": "2026-12-07",
+  "benchmark_flag": false
  }
 ]
