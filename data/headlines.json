@@ -310,5 +310,13 @@
   "tier": "T2",
   "date": "2026-12-07",
   "benchmark_flag": false
+ },
+ {
+  "id": "20261224-usersonas",
+  "text": "Usersonas: models can call a user an adult yet reply as if to a child (open-weight study)",
+  "url": "https://arxiv.org/abs/2612.29034",
+  "tier": "T2",
+  "date": "2026-12-17",
+  "benchmark_flag": false
  }
 ]
