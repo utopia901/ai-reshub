@@ -318,5 +318,21 @@
   "tier": "T2",
   "date": "2026-12-17",
   "benchmark_flag": false
+ },
+ {
+  "id": "20261228-compute-not-honesty",
+  "text": "Study of 17 LLMs: more compute raises accuracy but not honesty; lying up 26.2 points, evasion down",
+  "url": "https://arxiv.org/abs/2612.15899",
+  "tier": "T2",
+  "date": "2026-12-09",
+  "benchmark_flag": false
+ },
+ {
+  "id": "20261228-supersycophantic-recheck",
+  "text": "SuperSycophantic (NeurIPS 2026): telling models to recheck independently roughly halves sycophantic switching",
+  "url": "https://arxiv.org/abs/2612.40612",
+  "tier": "T1",
+  "date": "2026-12-23",
+  "benchmark_flag": false
  }
 ]
