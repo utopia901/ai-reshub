@@ -9,5 +9,8 @@ if git status --porcelain | grep -v '^.. data/' | grep -q .; then
 fi
 if git diff --cached --quiet; then echo "no changes"; exit 0; fi
 git commit -q -m "data: sync from hub $(date -u +%Y-%m-%dT%H:%MZ)"
-git push -q
+# Cloud runs can start on a detached HEAD, where a plain "git push" fails. Name the branch.
+git push -q origin HEAD:main
+git fetch -q origin main
+[ "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)" ] || { echo "FAILED: main does not have this commit"; exit 1; }
 echo "pushed"

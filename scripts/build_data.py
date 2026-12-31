@@ -1,7 +1,8 @@
 """Turn a hub database export into the mirror's public data files.
 
 Usage: python3 scripts/build_data.py <export_dir> [data_dir]
-<export_dir> holds ArtifactData out_dir exports: library_index/, sessions/, headlines/ (one JSON file per doc).
+<export_dir> holds one export per collection, either <collection>.jsonl (one {"id","data"} object per line,
+as db_list as_file saves it) or a <collection>/ folder with one JSON file per doc.
 Only whitelisted fields from those three collections are published. Takes, study log, reviews,
 requests, intake, runs and any user ids never leave the hub.
 """
@@ -11,20 +12,36 @@ src = pathlib.Path(sys.argv[1])
 out = pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else pathlib.Path(__file__).parent.parent / "data")
 URL = re.compile(r"^https?://", re.I)
 
+# The hub's notes are written for one person. Swap names out before anything goes public.
+NAMES = [(r"\bLisa OS\b", "our own agent system"), (r"\bLisa\b", "our own agent system"), (r"\bOfi/Raf review\b", "review"),
+         (r"\bRaf\b", "the reader"), (r"\b(Ofi|Eva)\b", "the study assistant")]
+
+def scrub(s):
+    for pat, new in NAMES:
+        s = re.sub(pat, new, s)
+    return re.sub(r"(^|[.!?]\s+)the (reader|study)\b", lambda m: m.group(1) + "The " + m.group(2), s)
+
 def docs(coll):
+    lines = src / f"{coll}.jsonl"
+    if lines.is_file():
+        for line in lines.read_text().splitlines():
+            if line.strip():
+                o = json.loads(line)
+                yield o["id"], o["data"]
+        return
     d = src / coll
     if not d.is_dir():
-        sys.exit(f"missing export folder: {d}")
+        sys.exit(f"missing export: {lines} or {d}")
     for f in sorted(d.glob("*.json")):
         doc = json.loads(f.read_text())
         doc = doc.get("data", doc) if isinstance(doc.get("data"), dict) else doc
         yield f.stem, doc
 
 def txt(v, n=20000):
-    return v[:n] if isinstance(v, str) else ("" if v is None else str(v)[:n])
+    return scrub(v)[:n] if isinstance(v, str) else ("" if v is None else str(v)[:n])
 
 def url(v):
-    v = txt(v, 2000)
+    v = v[:2000] if isinstance(v, str) else ""
     return v if URL.match(v) else ""
 
 def topics(v):

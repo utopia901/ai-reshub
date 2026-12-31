@@ -292,6 +292,8 @@ function lvlBar(sid){const k=S.skills[sid];if(!k||!(k.concepts||[]).length)retur
 const readySessions=()=>S.sessions.filter(s=>(s.status||"ready")==="ready"&&pState(s)==="new").sort((a,b)=>(a.created_at||"").localeCompare(b.created_at||""));
 const progSessions=()=>S.sessions.filter(s=>pState(s)==="in_progress").sort((a,b)=>(b.progress?.at||b.progress?.started_at||"").localeCompare(a.progress?.at||a.progress?.started_at||""));
 const doneSessions=()=>S.sessions.filter(s=>pState(s)==="complete").sort((a,b)=>(b.progress?.completed_at||b.completed_at||"").localeCompare(a.progress?.completed_at||a.completed_at||""));
+// ✓ only when every search answered; a partial run says how many did
+const runMark=r=>{const q=r.searches,p=+q?.planned,w=+q?.worked;if(r.ok===false)return "⚠ failed";return p>0&&w<p?`<span title="${esc("Missed: "+((q.missed||[]).join(", ")||"not listed"))}">⚠ partial · ${w} of ${p} searches worked</span>`:"✓"};
 const lastRun=()=>[...S.runs].sort((a,b)=>(b.at||"").localeCompare(a.at||""))[0];
 
 function vToday(){
@@ -300,7 +302,7 @@ function vToday(){
   const max=Math.max(1,...counts.map(c=>c[1]));
   const heads=[...S.headlines].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,40);
   return `${loading()}
-  <section class="greet"><div><h1 class="hello">${greeting()}, Raf! ✨</h1><p class="sub">${new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"})}</p></div>
+  <section class="greet"><div><h1 class="hello">${greeting()}! ✨</h1><p class="sub">${new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"})}</p></div>
     <p class="mono" style="color:var(--muted)">${S.meta.generated_at?`updated · ${fmtDate(S.meta.generated_at)}`:""}</p></section>
   <section class="tiles">
     <a class="tile glass deep" href="#sessions"><span class="ttl">Learning Sessions</span><span class="num">${readySessions().length}</span><span class="lbl">ready to start${progSessions().length?` · ${progSessions().length} in progress`:""}</span></a>
@@ -427,7 +429,7 @@ function vRead(){
     <div class="reader-top"><a href="#sessions" class="mono">← Learning Sessions</a><div class="tags">${tierTag(s.tier)}${topicTags(s.topics)}<span class="tag">${esc(s.kind==="quick-hit"?"Quick hit":"Walkthrough")} · ${esc(s.minutes||"?")} min</span></div></div>
     <h1>${esc(s.title)}</h1>${s.byline?`<p class="meta">${esc(s.byline)}</p>`:""}
     <div class="tags">${progTag(s)}${lvlBar(id)}</div>
-    ${s.status==="needs_review"?`<p class="tag t3" style="white-space:normal;justify-self:start">Held for review: the fact-check flagged more than 2 claims. Raf and Ofi are still checking it, so read it with care.</p>`:""}
+    ${s.status==="needs_review"?`<p class="tag t3" style="white-space:normal;justify-self:start">Held for review: the fact-check flagged more than 2 claims. It is still being checked, so read it with care.</p>`:""}
     <div class="progress" aria-hidden="true">${cards.map((c,i)=>`<span class="pip ${c.kind}" data-i="${i}"></span>`).join("")}</div>
     <div class="progress-meta"><span id="cur-sec" class="mono"></span><span id="cur-left" class="mono"></span></div>
     <div class="track" id="track" tabindex="0" aria-label="Session cards. Use the arrow keys to move." data-n="${n}" data-id="${esc(id)}" data-idx="${idx}">${cards.map(card).join("")}</div>
