@@ -124,7 +124,7 @@
    "scaffolding"
   ],
   "is_fundamental": true,
-  "why": "The think, act, observe loop behind most agent scaffolding, Lisa OS included."
+  "why": "The think, act, observe loop behind most agent scaffolding, our own agent system included."
  },
  {
   "id": "f08-truthfulqa",
@@ -224,7 +224,7 @@
    "trends"
   ],
   "is_fundamental": true,
-  "why": "Found: 25 agents with memory and reflection showed unscripted social behavior. Our take: cousin to Raf's persona-emergence work."
+  "why": "Found: 25 agents with memory and reflection showed unscripted social behavior. Our take: cousin to the reader's persona-emergence work."
  },
  {
   "id": "f15-emergence",
@@ -267,7 +267,7 @@
    "honesty"
   ],
   "is_fundamental": false,
-  "why": "Direct evidence that models can be steered to resist sycophancy without trade-off to accuracy, using only the model's own reasoning. Raf would care because it shows a concrete mechanism for catching sycophancy during inference."
+  "why": "Direct evidence that models can be steered to resist sycophancy without trade-off to accuracy, using only the model's own reasoning. The reader would care because it shows a concrete mechanism for catching sycophancy during inference."
  },
  {
   "id": "hoffmann-2022-chinchilla",
@@ -353,7 +353,7 @@
    "scaffolding"
   ],
   "is_fundamental": false,
-  "why": "This reveals the mechanistic limits of system-prompt scaffolding: models parse safety instructions but don't act on them, while persona prompts reshape computation throughout. Raf would care because it explains why prompt-based safety is fragile and supports the need for training-level controls."
+  "why": "This reveals the mechanistic limits of system-prompt scaffolding: models parse safety instructions but don't act on them, while persona prompts reshape computation throughout. The reader would care because it explains why prompt-based safety is fragile and supports the need for training-level controls."
  },
  {
   "id": "won-2026-persona-vs-native-language",
@@ -381,7 +381,7 @@
    "honesty"
   ],
   "is_fundamental": false,
-  "why": "Shows which situations make models cave to users, which maps directly onto Raf's sycophancy interest. (our take)"
+  "why": "Shows which situations make models cave to users, which maps directly onto the reader's sycophancy interest. (our take)"
  },
  {
   "id": "yao-2026-locating-sycophancy-training",
