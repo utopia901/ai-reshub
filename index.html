@@ -255,7 +255,7 @@ try{S.shelf=localStorage.getItem("rh-shelf")||"main"}catch(e){S.shelf="main"}
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl=u=>/^https?:\/\//i.test(u||"")?u:"#";
-const fmtDate=d=>{if(!d)return"";const x=new Date(d);return isNaN(x)?esc(d):x.toLocaleDateString(undefined,{month:"short",day:"numeric",year:x.getFullYear()!==new Date().getFullYear()?"numeric":undefined})};
+const fmtDate=d=>{if(!d)return"";const x=new Date(/^\d{4}-\d\d-\d\d$/.test(d)?d+"T12:00":d);return isNaN(x)?esc(d):x.toLocaleDateString(undefined,{month:"short",day:"numeric",year:x.getFullYear()!==new Date().getFullYear()?"numeric":undefined})};
 const tierTag=t=>t?`<span class="tag ${esc(String(t).toLowerCase())}" title="${esc(TIER[t]||t)}">${esc(t)}</span>`:"";
 const topicTags=a=>(a||[]).map(t=>`<span class="tag">${esc(TOPICS[t]||t)}</span>`).join("");
 function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2200)}
