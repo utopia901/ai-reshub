@@ -334,5 +334,13 @@
   "tier": "T1",
   "date": "2026-12-23",
   "benchmark_flag": false
+ },
+ {
+  "id": "20261230-visibility-trap",
+  "text": "Visual decoys make vision-language models accept wrong suggestions 12.8–38.5 points more often",
+  "url": "https://arxiv.org/abs/2612.48087",
+  "tier": "T2",
+  "date": "2026-12-30",
+  "benchmark_flag": false
  }
 ]

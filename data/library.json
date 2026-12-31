@@ -267,7 +267,7 @@
    "honesty"
   ],
   "is_fundamental": false,
-  "why": "Direct evidence that models can be steered to resist sycophancy without trade-off to accuracy, using only the model's own reasoning. The reader would care because it shows a concrete mechanism for catching sycophancy during inference."
+  "why": "Direct evidence that models can be steered to resist sycophancy without trade-off to accuracy, using only the model's own reasoning. the reader would care because it shows a concrete mechanism for catching sycophancy during inference."
  },
  {
   "id": "hoffmann-2022-chinchilla",
@@ -353,7 +353,7 @@
    "scaffolding"
   ],
   "is_fundamental": false,
-  "why": "This reveals the mechanistic limits of system-prompt scaffolding: models parse safety instructions but don't act on them, while persona prompts reshape computation throughout. The reader would care because it explains why prompt-based safety is fragile and supports the need for training-level controls."
+  "why": "This reveals the mechanistic limits of system-prompt scaffolding: models parse safety instructions but don't act on them, while persona prompts reshape computation throughout. the reader would care because it explains why prompt-based safety is fragile and supports the need for training-level controls."
  },
  {
   "id": "won-2026-persona-vs-native-language",
