@@ -12,14 +12,17 @@ src = pathlib.Path(sys.argv[1])
 out = pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else pathlib.Path(__file__).parent.parent / "data")
 URL = re.compile(r"^https?://", re.I)
 
-# The hub's notes are written for one person. Swap names out before anything goes public.
-NAMES = [(r"\bLisa OS\b", "our own agent system"), (r"\bLisa\b", "our own agent system"), (r"\bOfi/Raf review\b", "review"),
-         (r"\bRaf\b", "the reader"), (r"\b(Ofi|Eva)\b", "the study assistant")]
+# Hub notes are written for one person. The names to swap out come from names.json in the export folder,
+# which the private sync instructions write, so the list itself never lands in this public repo.
+nf = src / "names.json"
+if not nf.is_file():
+    sys.exit("missing names.json: refusing to publish without the private name list (use {} if there are none)")
+NAMES = json.loads(nf.read_text())  # {"name": "what to say instead"}
 
 def scrub(s):
-    for pat, new in NAMES:
-        s = re.sub(pat, new, s)
-    return re.sub(r"(^|[.!?]\s+)the (reader|study)\b", lambda m: m.group(1) + "The " + m.group(2), s)
+    for name, new in sorted(NAMES.items(), key=lambda x: -len(x[0])):
+        s = re.sub(rf"(?<!\w){re.escape(name)}(?!\w)", lambda m: new, s)
+    return s
 
 def docs(coll):
     lines = src / f"{coll}.jsonl"
